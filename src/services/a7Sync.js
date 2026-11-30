@@ -112,7 +112,7 @@ export async function syncA7Results(options = {}) {
   let totalModified = 0;
   let totalUpserted = 0;
 
-  for (const game of GAMES) {
+  for (const game of GAMES.filter((item) => item.mongoId && !item.a1Key)) {
     const results = await fetchGameResults(game, options);
     totalFetched += results.length;
 
@@ -154,7 +154,7 @@ export async function syncA7Results(options = {}) {
 
   return {
     source: "https://a7satta.com/",
-    games: GAMES.map((game) => game.key),
+    games: GAMES.filter((game) => game.mongoId && !game.a1Key).map((game) => game.key),
     fetched: totalFetched,
     matched: totalMatched,
     modified: totalModified,

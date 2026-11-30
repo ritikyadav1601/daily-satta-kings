@@ -1,7 +1,8 @@
 // Server-side results service - uses direct database access
 import { connectDB } from "@/lib/db";
 import Result from "@/models/Result";
-import { GAMES, GAME_MONGO_IDS, getGameByMongoId } from "@/utils/gameConfig";
+import { GAMES, PRIMARY_GAME_MONGO_IDS, getGameByMongoId } from "@/utils/gameConfig";
+import { fetchA1Results } from "@/lib/a1GamesDb";
 
 function getNextGameKey(gameKey) {
     const currentIndex = GAMES.findIndex((game) => game.key === gameKey);
@@ -12,7 +13,7 @@ function getNextGameKey(gameKey) {
 function sanitizeResult(result) {
     if (!result) return result;
 
-    const sourceGame = getGameByMongoId(result.game);
+    const sourceGame = getGameByMongoId(result.game) || GAMES.find((game) => game.key === result.game);
     if (!sourceGame) return null;
     const game = sourceGame.key;
 
@@ -49,12 +50,15 @@ async function fetchTodayResultFromDB() {
         await connectDB();
         const today = getISTDate();
 
-        const results = await Result.find({ resultDate: today, game: { $in: GAME_MONGO_IDS } })
+        const [primaryResults, a1Results] = await Promise.all([
+            Result.find({ resultDate: today, game: { $in: PRIMARY_GAME_MONGO_IDS } })
             .sort({ updatedAt: -1 })
             .select("game resultDate result updatedAt")
-            .lean();
+            .lean(),
+            fetchA1Results({ date: today }),
+        ]);
 
-        return JSON.parse(JSON.stringify(sanitizeResults(results)));
+        return JSON.parse(JSON.stringify(sanitizeResults([...primaryResults, ...a1Results])));
     } catch (error) {
         console.error("Error fetching today's results from DB:", error);
         return [];
@@ -66,12 +70,15 @@ async function fetchYesterdayResultsFromDB() {
         await connectDB();
         const yesterday = getISTDate(-1);
 
-        const results = await Result.find({ resultDate: yesterday, game: { $in: GAME_MONGO_IDS } })
+        const [primaryResults, a1Results] = await Promise.all([
+            Result.find({ resultDate: yesterday, game: { $in: PRIMARY_GAME_MONGO_IDS } })
             .sort({ updatedAt: -1 })
             .select("game resultDate result updatedAt")
-            .lean();
+            .lean(),
+            fetchA1Results({ date: yesterday }),
+        ]);
 
-        return JSON.parse(JSON.stringify(sanitizeResults(results)));
+        return JSON.parse(JSON.stringify(sanitizeResults([...primaryResults, ...a1Results])));
     } catch (error) {
         console.error("Error fetching yesterday's results from DB:", error);
         return [];
@@ -81,17 +88,20 @@ async function fetchYesterdayResultsFromDB() {
 async function fetchLastResultFromDB() {
     try {
         await connectDB();
-        const result = await Result.find({
-            game: { $in: GAME_MONGO_IDS },
+        const [primaryResults, a1Results] = await Promise.all([Result.find({
+            game: { $in: PRIMARY_GAME_MONGO_IDS },
             result: { $nin: ["", null] },
         })
             .sort({ updatedAt: -1 })
             .limit(1)
             .select("game resultDate result updatedAt")
-            .lean();
+            .lean(), fetchA1Results({ latest: true })]);
 
-        if (!result || result.length === 0) return null;
-        return JSON.parse(JSON.stringify(sanitizeResult(result[0])));
+        const result = [...primaryResults, ...a1Results]
+            .sort((a, b) => new Date(b.updatedAt || b.date) - new Date(a.updatedAt || a.date))[0];
+
+        if (!result) return null;
+        return JSON.parse(JSON.stringify(sanitizeResult(result)));
     } catch (error) {
         console.error("Error fetching last result from DB:", error);
         return null;
@@ -105,15 +115,15 @@ async function fetchMonthlyResultsFromDB(month, year) {
         const startDate = `${year}-${monthStr}-01`;
         const endDate = `${year}-${monthStr}-31`;
 
-        const results = await Result.find({
-            game: { $in: GAME_MONGO_IDS },
+        const [primaryResults, a1Results] = await Promise.all([Result.find({
+            game: { $in: PRIMARY_GAME_MONGO_IDS },
             resultDate: { $gte: startDate, $lte: endDate }
         })
             .sort({ resultDate: 1 })
             .select("game resultDate result")
-            .lean();
+            .lean(), fetchA1Results({ startDate, endDate })]);
 
-        return JSON.parse(JSON.stringify(sanitizeResults(results)));
+        return JSON.parse(JSON.stringify(sanitizeResults([...primaryResults, ...a1Results])));
     } catch (error) {
         console.error("Error fetching monthly results from DB:", error);
         return [];
@@ -162,6 +172,11 @@ async function fetchYearlyResultsFromDB(gameKey, year) {
 
         const game = GAMES.find((item) => item.key === gameKey);
         if (!game) return [];
+
+        if (game.a1Key) {
+            const results = await fetchA1Results({ gameKeys: [gameKey], startDate, endDate });
+            return JSON.parse(JSON.stringify(sanitizeResults(results)));
+        }
 
         const results = await Result.find({
             game: game.mongoId,

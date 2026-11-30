@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import Result from "@/models/Result";
-import { GAMES, GAME_KEYS, GAME_MONGO_IDS, getGameByMongoId } from "@/utils/gameConfig";
+import { GAMES, GAME_KEYS, PRIMARY_GAME_MONGO_IDS, getGameByMongoId } from "@/utils/gameConfig";
+import { fetchA1Results } from "@/lib/a1GamesDb";
 
 function getNextGameKey(gameKey) {
     const currentIndex = GAMES.findIndex((activeGame) => activeGame.key === gameKey);
@@ -13,7 +14,7 @@ function sanitizeResult(result) {
     if (!result) return result;
 
     const plainResult = typeof result.toObject === "function" ? result.toObject() : result;
-    const sourceGame = getGameByMongoId(plainResult.game);
+    const sourceGame = getGameByMongoId(plainResult.game) || GAMES.find((game) => game.key === plainResult.game);
     if (!sourceGame) return null;
     const game = sourceGame.key;
 
@@ -52,22 +53,25 @@ export async function GET(request) {
         const type = searchParams.get("type"); // 'today', 'yesterday', 'last', 'disawar'
 
         let query = {};
+        let a1Options = null;
 
         if (type === "today") {
-            // Get today's results
             const today = getISTDate();
-            query = { resultDate: today, game: { $in: GAME_MONGO_IDS } };
+            query = { resultDate: today, game: { $in: PRIMARY_GAME_MONGO_IDS } };
+            a1Options = { date: today };
         } else if (type === "yesterday") {
-            // Get yesterday's results
             const yesterday = getISTDate(-1);
-            query = { resultDate: yesterday, game: { $in: GAME_MONGO_IDS } };
+            query = { resultDate: yesterday, game: { $in: PRIMARY_GAME_MONGO_IDS } };
+            a1Options = { date: yesterday };
         } else if (type === "last") {
-            // Get last result
-            const results = await Result.findOne({
-                game: { $in: GAME_MONGO_IDS },
+            const [primaryResult, a1Results] = await Promise.all([Result.findOne({
+                game: { $in: PRIMARY_GAME_MONGO_IDS },
                 result: { $nin: ["", null] },
-            }).sort({ updatedAt: -1 });
-            return NextResponse.json(sanitizeResult(results) || {});
+            }).sort({ updatedAt: -1 }), fetchA1Results({ latest: true })]);
+            const results = [primaryResult, ...a1Results].filter(Boolean).sort(
+                (a, b) => new Date(b.updatedAt || b.resultDate || b.date) - new Date(a.updatedAt || a.resultDate || a.date)
+            );
+            return NextResponse.json(sanitizeResult(results[0]) || {});
         } else if (type === "disawar") {
             // Get disawar results
             const today = getISTDate();
@@ -86,28 +90,38 @@ export async function GET(request) {
             // Get monthly results
             const start = `${year}-${String(month).padStart(2, "0")}-01`;
             const end = `${year}-${String(month).padStart(2, "0")}-31`;
-            query = { resultDate: { $gte: start, $lte: end }, game: { $in: GAME_MONGO_IDS } };
+            query = { resultDate: { $gte: start, $lte: end }, game: { $in: PRIMARY_GAME_MONGO_IDS } };
+            a1Options = { startDate: start, endDate: end };
         } else if (game && year) {
             // Get yearly results for a specific game
             const startDate = `${year}-01-01`;
             const endDate = `${year}-12-31`;
             const selectedGame = GAMES.find((item) => item.key === game.toLowerCase().trim());
+            if (selectedGame?.a1Key) a1Options = { gameKeys: [selectedGame.key], startDate, endDate };
             query = {
-                game: selectedGame?.mongoId || "",
+                game: selectedGame?.mongoId || "__no_primary_game__",
                 resultDate: { $gte: startDate, $lte: endDate },
             };
         } else if (game) {
-            // Get results by game
-            query = { game: GAMES.find((item) => item.key === game.toLowerCase().trim())?.mongoId || "" };
+            const selectedGame = GAMES.find((item) => item.key === game.toLowerCase().trim());
+            if (selectedGame?.a1Key) a1Options = { gameKeys: [selectedGame.key] };
+            query = { game: selectedGame?.mongoId || "__no_primary_game__" };
         } else if (date) {
-            // Get results by date
-            query = { resultDate: date, game: { $in: GAME_MONGO_IDS } };
+            query = { resultDate: date, game: { $in: PRIMARY_GAME_MONGO_IDS } };
+            a1Options = { date };
         } else {
-            query = { game: { $in: GAME_MONGO_IDS } };
+            query = { game: { $in: PRIMARY_GAME_MONGO_IDS } };
+            a1Options = {};
         }
 
-        const results = await Result.find(query).sort({ resultDate: -1 });
-        return NextResponse.json(sanitizeResults(results));
+        const [primaryResults, a1Results] = await Promise.all([
+            Result.find(query).sort({ resultDate: -1 }),
+            a1Options ? fetchA1Results(a1Options) : Promise.resolve([]),
+        ]);
+        const results = sanitizeResults([...primaryResults, ...a1Results]).sort((a, b) =>
+            String(b.date || "").localeCompare(String(a.date || ""))
+        );
+        return NextResponse.json(results);
     } catch (error) {
         console.error("Error fetching results:", error);
         return NextResponse.json(
