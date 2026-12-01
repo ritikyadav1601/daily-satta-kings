@@ -33,18 +33,18 @@ const SattaDashboard = ({
 
   const monthlyChartGames = GAMES.map((game) => {
     const shortNames = {
-      "sadar-bazar":  "SADAR BAZAR",
-      gwalior:        "GWALIOR",
-      "delhi-bazar":  "DB",
-      "delhi-matka":  "DELHI MATKA",
-      "shri-ganesh":  "SG",
-      agra:           "AGRA",
-      faridabad:      "FBD",
-      alwar:          "ALWAR",
-      gaziabad:       "GZB",
-      dwarka:         "DWARKA",
-      gali:           "GALI",
-      disawer:        "DS",
+      "matka-bazar":  "मटका",
+      "sadar-bazar":  "सदर",
+      gwalior:        "ग्वालियर",
+      "delhi-bazar":  "दिल्ली",
+      "pram-nagar":   "प्रेम नगर",
+      "shri-ganesh":  "श्री गणेश",
+      faridabad:      "फरीदाबाद",
+      "jammu-city":   "जम्मू",
+      gaziabad:       "गाजियाबाद",
+      dwarka:         "द्वारका",
+      gali:           "गली",
+      disawer:        "दिसावर",
     };
     return {
       ...game,
@@ -54,20 +54,20 @@ const SattaDashboard = ({
 
   // ── Game groups for mobile ────────────────────────────────────
   const mainMonthlyGameKeys = [
-    "disawer",
-    "delhi-bazar",
-    "shri-ganesh",
-    "faridabad",
-    "gaziabad",
-    "gali",
-  ];
-  const originalRemainingGameKeys = [
+    "matka-bazar",
     "sadar-bazar",
     "gwalior",
-    "delhi-matka",
-    "agra",
-    "alwar",
+    "delhi-bazar",
+    "pram-nagar",
+    "shri-ganesh",
+  ];
+  const originalRemainingGameKeys = [
+    "faridabad",
+    "jammu-city",
+    "gaziabad",
     "dwarka",
+    "gali",
+    "disawer",
   ];
   const mainMonthlyGames = mainMonthlyGameKeys
     .map((key) => monthlyChartGames.find((game) => game.key === key))

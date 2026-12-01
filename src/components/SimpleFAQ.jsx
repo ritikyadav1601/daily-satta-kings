@@ -18,8 +18,8 @@ const SimpleFAQ = () => {
             id: 3,
             q_en: "What markets are available?",
             q_hi: "कौन से बाजार उपलब्ध हैं?",
-            a_en: "We provide results for SADAR BAZAR, GWALIOR, DELHI BAZAR, DELHI MATKA, SHRI GANESH, AGRA, FARIDABAD, ALWAR, GAZIABAD, DWARKA, GALI, and DISAWAR.",
-            a_hi: "हम SADAR BAZAR, GWALIOR, DELHI BAZAR, DELHI MATKA, SHRI GANESH, AGRA, FARIDABAD, ALWAR, GAZIABAD, DWARKA, GALI, और DISAWAR के लिए परिणाम प्रदान करते हैं।",
+            a_en: "We provide results for मटका बाजार, सदर बाजार, ग्वालियर, दिल्ली बाजार, प्रेम नगर, श्री गणेश, फरीदाबाद, जम्मू सिटी, गाजियाबाद, द्वारका, गली, and दिसावर.",
+            a_hi: "हम मटका बाजार, सदर बाजार, ग्वालियर, दिल्ली बाजार, प्रेम नगर, श्री गणेश, फरीदाबाद, जम्मू सिटी, गाजियाबाद, द्वारका, गली और दिसावर के परिणाम प्रदान करते हैं।",
         },
         {
             id: 4,

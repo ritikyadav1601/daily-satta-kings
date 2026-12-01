@@ -89,7 +89,7 @@ const GamePage = ({ data, setting, disawarData, todayResults = [] }) => {
         </div>
       </div>
 
-      {/* DISAWAR Section */}
+      {/* दिसावर Section */}
       <div className="mx-2 md:mx-4 mt-4 rounded-2xl overflow-hidden shadow-xl">
         {/* Header */}
         <div className="bg-gradient-to-r from-teal-950 via-slate-950 to-sky-950 py-3 px-4 border-b border-teal-400/25">
@@ -99,7 +99,7 @@ const GamePage = ({ data, setting, disawarData, todayResults = [] }) => {
           >
             <span className="text-2xl group-hover:scale-110 transition-transform">🎯</span>
             <span className="text-2xl sm:text-3xl font-black bg-gradient-to-r from-teal-300 via-amber-300 to-sky-300 bg-clip-text text-transparent transition-all">
-              DISAWAR
+              दिसावर
             </span>
             <span className="text-2xl group-hover:scale-110 transition-transform">🎯</span>
           </Link>
@@ -134,7 +134,7 @@ const GamePage = ({ data, setting, disawarData, todayResults = [] }) => {
 
       <div className="bg-slate-950/75 py-4 px-4 mt-5 border-y border-teal-400/15">
         <p className="text-sm md:text-base text-center text-slate-300 leading-relaxed">
-          Welcome to dailysattakings.com, your trusted source for the latest Daily satta kings results, charts, and daily updates. We provide fast and accurate results for SADAR BAZAR, GWALIOR, DELHI BAZAR, DELHI MATKA, SHRI GANESH, AGRA, FARIDABAD, ALWAR, GAZIABAD, DWARKA, GALI, and DISAWAR. Stay updated with real-time numbers, along with easy access to historical charts and records. <br />Our platform is designed to offer a smooth and user-friendly experience, helping you quickly find the information you need. We also share daily guessing numbers based on trends and analysis. <br />
+          Welcome to dailysattakings.com, your trusted source for the latest Daily satta kings results, charts, and daily updates. We provide fast and accurate results for मटका बाजार, सदर बाजार, ग्वालियर, दिल्ली बाजार, प्रेम नगर, श्री गणेश, फरीदाबाद, जम्मू सिटी, गाजियाबाद, द्वारका, गली, and दिसावर. Stay updated with real-time numbers, along with easy access to historical charts and records. <br />Our platform is designed to offer a smooth and user-friendly experience, helping you quickly find the information you need. We also share daily guessing numbers based on trends and analysis. <br />
           Visit dailysattakings.com regularly for quick updates, reliable data, and all Satta-related information in one place.
         </p>
         <p className="text-lg md:text-xl font-bold italic text-amber-300 text-center mt-3">
@@ -149,7 +149,7 @@ const GamePage = ({ data, setting, disawarData, todayResults = [] }) => {
       {/* Marquee Banner */}
       <div className="mx-2 md:mx-4 mt-4 bg-slate-950/80 rounded-lg py-3 px-4 overflow-hidden border border-teal-400/15">
         <p className="text-xs md:text-sm text-center text-teal-200 font-semibold leading-relaxed uppercase">
-          SADAR BAZAR GWALIOR DELHI BAZAR DELHI MATKA SHRI GANESH AGRA FARIDABAD ALWAR GAZIABAD DWARKA GALI DISAWAR SATTA FAST RESULT TIPS DISAWAR CHART JODI CHART PANEL CHART FIX GAME SATTA RESULT FULL RATE ONLINE GAME PLAY BY APP
+          मटका बाजार सदर बाजार ग्वालियर दिल्ली बाजार प्रेम नगर श्री गणेश फरीदाबाद जम्मू सिटी गाजियाबाद द्वारका गली दिसावर SATTA FAST RESULT TIPS दिसावर चार्ट JODI CHART PANEL CHART FIX GAME SATTA RESULT FULL RATE ONLINE GAME PLAY BY APP
         </p>
       </div>
     </div>

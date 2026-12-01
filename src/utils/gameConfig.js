@@ -1,16 +1,16 @@
 export const GAMES = [
-  { key: "matka-bazar", a1Key: "matka-bazar", name: "MATKA BAZAR", hindiName: "मटका बाजार", time: "12:30 PM", order: 1 },
-  { key: "sadar-bazar", mongoId: "6a072f5bb69d5189f84fedca", a1Key: "sadar-bazar", name: "SADAR BAZAR", hindiName: "सदर बाजार", time: "01:20 PM", order: 2 },
-  { key: "gwalior", mongoId: "6a072f5bb69d5189f84fedcb", a1Key: "gwalior", name: "GWALIOR", hindiName: "ग्वालियर", time: "02:20 PM", order: 3 },
-  { key: "delhi-bazar", mongoId: "6a072f5bb69d5189f84fedd1", name: "DELHI BAZAR", hindiName: "दिल्ली बाजार", time: "03:00 PM", order: 4 },
-  { key: "pram-nagar", a1Key: "pram-nagar", name: "PREM NAGAR", hindiName: "प्रेम नगर", time: "03:40 PM", order: 5 },
-  { key: "shri-ganesh", mongoId: "6a072f5bb69d5189f84fedcd", name: "SHRI GANESH", hindiName: "श्री गणेश", time: "04:20 PM", order: 6 },
-  { key: "faridabad", mongoId: "6a072f5bb69d5189f84fedce", name: "FARIDABAD", hindiName: "फरीदाबाद", time: "05:50 PM", order: 7 },
-  { key: "jammu-city", a1Key: "jammu-city", name: "JAMMU CITY", hindiName: "जम्मू सिटी", time: "07:20 PM", order: 8 },
-  { key: "gaziabad", mongoId: "6a072f5bb69d5189f84fedcf", name: "GAZIABAD", hindiName: "गाज़ियाबाद", time: "09:20 PM", order: 9 },
-  { key: "dwarka", mongoId: "6a072f5bb69d5189f84fedd4", a1Key: "dwarka", name: "DWARKA", hindiName: "द्वारका", time: "10:20 PM", order: 10 },
-  { key: "gali", mongoId: "6a072f5bb69d5189f84fedd0", name: "GALI", hindiName: "गली", time: "11:20 PM", order: 11 },
-  { key: "disawer", mongoId: "6a072f5bb69d5189f84fedcc", name: "DISAWAR", hindiName: "दिसावर", time: "01:30 AM", order: 12 },
+  { key: "matka-bazar", a1Key: "matka-bazar", name: "मटका बाजार", hindiName: "मटका बाजार", time: "12:30 PM", order: 1 },
+  { key: "sadar-bazar", mongoId: "6a072f5bb69d5189f84fedca", a1Key: "sadar-bazar", name: "सदर बाजार", hindiName: "सदर बाजार", time: "01:20 PM", order: 2 },
+  { key: "gwalior", mongoId: "6a072f5bb69d5189f84fedcb", a1Key: "gwalior", name: "ग्वालियर", hindiName: "ग्वालियर", time: "02:20 PM", order: 3 },
+  { key: "delhi-bazar", mongoId: "6a072f5bb69d5189f84fedd1", name: "दिल्ली बाजार", hindiName: "दिल्ली बाजार", time: "03:00 PM", order: 4 },
+  { key: "pram-nagar", a1Key: "pram-nagar", name: "प्रेम नगर", hindiName: "प्रेम नगर", time: "03:40 PM", order: 5 },
+  { key: "shri-ganesh", mongoId: "6a072f5bb69d5189f84fedcd", name: "श्री गणेश", hindiName: "श्री गणेश", time: "04:20 PM", order: 6 },
+  { key: "faridabad", mongoId: "6a072f5bb69d5189f84fedce", name: "फरीदाबाद", hindiName: "फरीदाबाद", time: "05:50 PM", order: 7 },
+  { key: "jammu-city", a1Key: "jammu-city", name: "जम्मू सिटी", hindiName: "जम्मू सिटी", time: "07:20 PM", order: 8 },
+  { key: "gaziabad", mongoId: "6a072f5bb69d5189f84fedcf", name: "गाजियाबाद", hindiName: "गाजियाबाद", time: "09:20 PM", order: 9 },
+  { key: "dwarka", mongoId: "6a072f5bb69d5189f84fedd4", a1Key: "dwarka", name: "द्वारका", hindiName: "द्वारका", time: "10:20 PM", order: 10 },
+  { key: "gali", mongoId: "6a072f5bb69d5189f84fedd0", name: "गली", hindiName: "गली", time: "11:20 PM", order: 11 },
+  { key: "disawer", mongoId: "6a072f5bb69d5189f84fedcc", name: "दिसावर", hindiName: "दिसावर", time: "01:30 AM", order: 12 },
 ];
 
 export const DEFAULT_GAME_SCHEDULE = GAMES.map(({ name, time }) => ({ name, time }));

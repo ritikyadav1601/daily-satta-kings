@@ -36,7 +36,7 @@ const FAQPage = () => {
             id: 5,
             question: "What markets are available on the platform?",
             answer:
-                "We provide results for markets like SADAR BAZAR, GWALIOR, DELHI BAZAR, DELHI MATKA, SHRI GANESH, AGRA, FARIDABAD, ALWAR, GHAZIABAD, DWARKA, GALI, and DISAWAR.",
+                "We provide results for markets like मटका बाजार, सदर बाजार, ग्वालियर, दिल्ली बाजार, प्रेम नगर, श्री गणेश, फरीदाबाद, जम्मू सिटी, गाजियाबाद, द्वारका, गली, and दिसावर.",
         },
         {
             id: 6,
